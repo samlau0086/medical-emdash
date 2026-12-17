@@ -1,0 +1,43 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Mingan Medical Services",
+    "description": "A medical care plan inquiry website for services in China",
+    "author": "Mingan Medical Services"
+  },
+  "settings": {
+    "title": "Mingan Medical Services",
+    "tagline": "Explore medical resources and care plans in China"
+  },
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Main navigation",
+      "items": [
+        { "type": "custom", "label": "Care plans", "url": "/#plans" },
+        { "type": "custom", "label": "Our process", "url": "/#process" },
+        { "type": "custom", "label": "FAQs", "url": "/#questions" }
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "slug": "plans",
+      "label": "Care plans",
+      "labelSingular": "Care plan",
+      "supports": ["drafts", "revisions", "seo"],
+      "fields": [
+        { "slug": "title", "label": "Plan name", "type": "string", "required": true },
+        { "slug": "summary", "label": "Plan summary", "type": "text", "required": true },
+        { "slug": "featured_image", "label": "Featured image", "type": "image" },
+        { "slug": "care_area", "label": "Medical specialty", "type": "string", "required": true },
+        { "slug": "hospital_strengths", "label": "Hospitals and specialties", "type": "portableText" },
+        { "slug": "available_services", "label": "Available services", "type": "portableText" },
+        { "slug": "eligibility", "label": "Eligibility and intended audience", "type": "text" },
+        { "slug": "limitations", "label": "Limitations and details to verify", "type": "text" },
+        { "slug": "inquiry_prompt", "label": "Inquiry prompt", "type": "text" }
+      ]
+    }
+  ]
+}

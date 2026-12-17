@@ -1,0 +1,47 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "mingan-health",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-12-08",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "mingan-health",
+			"database_id": "ce1d20e3-be20-46b8-bc30-8cef4dbac921"
+		},
+		{
+			"binding": "mingan_health",
+			"database_name": "mingan-health",
+			"database_id": "ce1d20e3-be20-46b8-bc30-8cef4dbac921",
+			"remote": true
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "mingan-health-media"
+		},
+		{
+			"bucket_name": "mingan-health-media",
+			"binding": "mingan_health_media",
+			"remote": true
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "572b25833054452f981df29e69c1b042",
+			"remote": true
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	}
+}

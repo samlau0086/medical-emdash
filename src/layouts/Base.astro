@@ -1,0 +1,74 @@
+---
+import { getMenu, getSiteSettings } from "emdash";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+
+interface Props {
+  title: string;
+  description?: string;
+  pageType?: string;
+}
+
+const { title, description = "Explore medical specialties, hospital capabilities and care coordination services in China. Submit an inquiry and our team will follow up by email.", pageType = "website" } = Astro.props;
+const menu = await getMenu("primary");
+const settings = await getSiteSettings();
+const labelsByUrl: Record<string, string> = {
+  "/#plans": "Care plans",
+  "/#process": "Our process",
+  "/#questions": "FAQs"
+};
+const page = createPublicPageContext({
+  Astro,
+  kind: "custom",
+  pageType,
+  title,
+  pageTitle: title,
+  description,
+  canonical: new URL(Astro.url.pathname, settings.url || Astro.url.origin).toString()
+});
+---
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#f7f9fa" />
+    <title>{title} | Mingan Medical Services</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} | Mingan Medical Services`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=80" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      document.documentElement.classList.add("m-enter");
+    </script>
+    <link rel="canonical" href={page.canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles/site.css" />
+    <EmDashHead page={page} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <EmDashBodyStart page={page} />
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Mingan Medical Services home"><span class="brand-mark">M</span><span>Mingan Medical Services</span></a>
+      <nav aria-label="Main navigation">
+        {menu?.items.map((item) => <a href={item.url}>{labelsByUrl[item.url] || item.label}</a>)}
+      </nav>
+      <a class="button button-small" href="#plans">Explore care plans</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap">
+      <a class="brand" href="/"><span class="brand-mark">M</span><span>Mingan Medical Services</span></a>
+      <p>Information on this website is for service inquiries only. It is not medical advice or a diagnosis.</p>
+      <div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© {new Date().getFullYear()} Mingan Medical Services</span></div>
+    </footer>
+    <EmDashBodyEnd page={page} />
+  </body>
+</html>

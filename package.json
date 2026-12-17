@@ -1,0 +1,32 @@
+{
+  "name": "mingan-health",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && cf deploy --prebuilt",
+    "db:cms:check": "node scripts/cms-migrations.mjs --check",
+    "db:cms:status": "node scripts/cms-migrations.mjs --status",
+    "db:cms:migrate": "node scripts/cms-migrations.mjs",
+    "emdash:validate": "emdash seed seed/seed.json --validate"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.10",
+    "@cloudflare/config": "1.1.1",
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@emdash-cms/cloudflare": "1.8.0",
+    "astro": "^7.5.0",
+    "emdash": "1.8.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "cf": "1.1.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.30.0"
+  }
+}

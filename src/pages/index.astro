@@ -1,0 +1,174 @@
+---
+import { getEmDashCollection } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+
+const { entries: plans = [] } = await getEmDashCollection("plans", {
+  status: "published",
+  limit: 12,
+  orderBy: { published_at: "desc" }
+});
+const questions = [
+  ["What can your team help with?", "We can discuss relevant specialties, hospital information and care coordination options based on your inquiry. Specific services are subject to verification and follow-up."],
+  ["What happens after I submit an inquiry?", "Our team will contact you at the email address you provide to understand your needs and discuss possible next steps. An inquiry does not confirm an appointment, diagnosis or treatment."],
+  ["How can I verify hospital and doctor information?", "Hospital credentials, department capabilities, physician licensing and appointment availability should be confirmed through official hospital channels. We will explain the information sources and any details that remain unverified."],
+  ["Do I need to submit medical records?", "No. An initial inquiry only requires your email address. Do not submit identity numbers, complete medical records or other sensitive personal information."],
+  ["Do the plans include diagnosis or treatment advice?", "No. This website introduces services and supports communication; it does not replace an in-person assessment, diagnosis or individualized advice from a qualified clinician."]
+];
+const samplePlans = [
+  {
+    area: "Oncology",
+    title: "Cancer care coordination",
+    hospital: "Example Oncology Center · Multidisciplinary review",
+    summary: "A sample pathway for organizing a specialist review, diagnostic records and possible next steps.",
+    services: "Record translation · Specialist consultation coordination · Diagnostic appointment planning"
+  },
+  {
+    area: "Cardiovascular care",
+    title: "Heart health assessment",
+    hospital: "Example Heart Institute · Cardiology and imaging",
+    summary: "A sample pathway for discussing cardiovascular assessment and coordinating relevant tests.",
+    services: "Cardiology consultation · Imaging coordination · Follow-up planning"
+  },
+  {
+    area: "Recovery",
+    title: "Rehabilitation planning",
+    hospital: "Example Rehabilitation Hospital · Recovery services",
+    summary: "A sample pathway for exploring rehabilitation goals, program options and practical arrangements.",
+    services: "Rehabilitation assessment · Program coordination · Stay planning"
+  }
+];
+---
+<Base title="Medical Care Plans in China" pageType="website">
+  <section class="hero wrap" data-enter>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> Medical care in China</p>
+      <h1>Care plans<br /><em>for China</em></h1>
+      <p class="hero-lead">Explore medical specialties, hospital capabilities and care coordination options in China. Tell us what you are looking for, and our team will follow up by email.</p>
+      <div class="hero-actions"><a class="button" href="#plans">Explore care plans <span aria-hidden="true">↗</span></a><button class="button button-outline" type="button" data-open-consultation>Talk to our team <span aria-hidden="true">↗</span></button></div>
+      <p class="hero-note">An inquiry does not confirm an appointment, diagnosis or treatment.</p>
+    </div>
+    <div class="hero-visual" aria-label="Healthcare professional">
+      <img data-source="unsplash" data-subject="healthcare professional" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1400&q=85" alt="Healthcare professional in a clinical setting" fetchpriority="high" />
+      <div class="visual-note"><span class="note-number">01</span><span>Start with your needs and verifiable information</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="plans">
+    <div class="section-heading">
+      <div><p class="eyebrow">Care plans / 01</p><h2>Explore care plans</h2></div>
+      <p>Browse support options by specialty, with hospital information and details that may require confirmation.</p>
+    </div>
+    {plans.length ? (
+      <div class="plan-grid">
+        {plans.map((plan, index) => (
+          <a class="plan-card" href={`/plans/${plan.id}`}>
+            <div class="plan-image">
+              {plan.data.featured_image
+                ? <Image image={plan.data.featured_image} alt={plan.data.title} />
+                : <img src={`https://images.unsplash.com/${index % 2 ? "photo-1576091160399-112ba8d25d1d" : "photo-1579684385127-1ef15d508118"}?auto=format&fit=crop&w=900&q=80`} alt="" loading="lazy" />}
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="plan-meta"><span>{plan.data.care_area}</span><span>Care plan</span></div>
+            <h3>{plan.data.title}</h3>
+            <p>{plan.data.summary}</p>
+            <span class="card-link">View plan <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="sample-intro">
+        <p>Illustrative pathways</p>
+        <span>Examples below are for presentation and should be replaced with verified information before publication.</span>
+      </div>
+      <div class="sample-grid">
+        {samplePlans.map((plan) => (
+          <article class="sample-card">
+            <p class="eyebrow">{plan.area}</p>
+            <h3>{plan.title}</h3>
+            <p class="sample-hospital">{plan.hospital}</p>
+            <p>{plan.summary}</p>
+            <div><strong>Possible support</strong><span>{plan.services}</span></div>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section class="benefits-section">
+    <div class="wrap benefits-layout">
+      <div>
+        <p class="eyebrow">Care in China</p>
+        <h2>One plan for the<br /><em>whole journey</em></h2>
+        <p>Explore specialist care, diagnostics and recovery options alongside practical coordination, with each service scope clarified before you decide.</p>
+      </div>
+      <div class="benefit-list">
+        <article><span>01</span><div><h3>Specialist access</h3><p>Understand the relevant department, consultation route and information needed for an initial review.</p></div></article>
+        <article><span>02</span><div><h3>Connected services</h3><p>Coordinate consultations, diagnostics, interpretation and scheduling around your individual needs.</p></div></article>
+        <article><span>03</span><div><h3>Clear next steps</h3><p>Review eligibility, expected arrangements and open questions before confirming any service.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="process-section" id="process">
+    <div class="wrap process-layout">
+      <div class="process-intro"><p class="eyebrow">Our process / 02</p><h2>From inquiry to<br /><em>next steps</em></h2><p>We discuss your goals, verify relevant information and clarify the scope before deciding whether to proceed.</p></div>
+      <ol class="process-list">
+        <li><span>01</span><div><h3>Share your inquiry</h3><p>Choose a plan and provide your email address. Our team will contact you to learn more. Do not submit identity numbers or medical records.</p></div></li>
+        <li><span>02</span><div><h3>Discuss and verify</h3><p>Our team will contact you to understand your needs and explain hospital information, sources and items still to be confirmed.</p></div></li>
+        <li><span>03</span><div><h3>Confirm possible support</h3><p>If you decide to proceed, we can discuss the service scope, arrangements, eligibility and costs.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap faq-section" id="questions">
+      <div class="section-heading">
+      <div><p class="eyebrow">Frequently asked questions / 03</p><h2>Before you inquire</h2></div>
+      <p>For medical decisions, rely on qualified healthcare professionals and official hospital information.</p>
+    </div>
+    <div class="faq-layout">
+      <div class="faq-list">
+        {questions.map(([question, answer]) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
+      </div>
+      <div class="faq-visual"><img data-source="unsplash" data-subject="hospital consultation" src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=900&q=82" alt="A clinician speaking with a patient" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="closing-band">
+    <div class="wrap closing-inner"><div><p class="eyebrow">Start a conversation</p><h2>Tell us what<br />you are looking for.</h2><p>Choose a plan or contact us directly. Our team will follow up with you by email.</p><div class="closing-actions"><a class="button button-light" href="#plans">Choose a care plan <span aria-hidden="true">↗</span></a><button class="button button-outline-light" type="button" data-open-consultation>Talk to our team <span aria-hidden="true">↗</span></button></div></div><img data-source="unsplash" data-subject="medical facility" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=82" alt="Interior of a modern healthcare facility" loading="lazy" /></div>
+  </section>
+
+  <dialog class="consultation-modal" data-consultation-modal aria-labelledby="consultation-title">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-consultation aria-label="Close inquiry form">×</button>
+      <p class="eyebrow">General inquiry</p>
+      <h2 id="consultation-title">Tell us what you need.</h2>
+      <p class="modal-lead">Leave your email address and our team will contact you directly to follow up.</p>
+      <form action="/api/consultations" method="post">
+        <input type="hidden" name="plan" value="general-inquiry" />
+        <input type="hidden" name="source_url" value={`${Astro.url.origin}${Astro.url.pathname}`} />
+        <label for="home-email">Email address</label>
+        <input id="home-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+        <div class="honey-field" aria-hidden="true"><label for="home-company">Company</label><input id="home-company" name="company" tabindex="-1" autocomplete="off" /></div>
+        <button class="button form-button" type="submit">Submit inquiry <span aria-hidden="true">↗</span></button>
+        <small>By submitting, you agree that we may use your email to respond. Do not include identity numbers or complete medical records.</small>
+      </form>
+    </div>
+  </dialog>
+
+  <script is:inline>
+    const consultationModal = document.querySelector("[data-consultation-modal]");
+    const openConsultationButtons = document.querySelectorAll("[data-open-consultation]");
+    const closeConsultationButton = consultationModal?.querySelector("[data-close-consultation]");
+    openConsultationButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        consultationModal?.showModal();
+        consultationModal?.querySelector("input[type=email]")?.focus();
+      });
+    });
+    closeConsultationButton?.addEventListener("click", () => consultationModal?.close());
+    consultationModal?.addEventListener("click", (event) => {
+      if (event.target === consultationModal) consultationModal.close();
+    });
+  </script>
+</Base>
