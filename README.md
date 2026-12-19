@@ -14,9 +14,9 @@
 - 首页按发布时间展示已发布方案，无需站内搜索。
 - 尚无已发布方案时，首页展示明确标注的示例路径及服务介绍；正式发布前需替换为核实后的内容。
 - 导航标签依据站内锚点显示英文，兼容数据库中仍保存的旧菜单标签。
-- 方案详情页和首页咨询弹窗只收集邮箱；同时以隐藏字段记录发起咨询的页面 URL。
+- 方案详情页和首页咨询弹窗共用免费初步咨询表单：必填邮箱和 Email 联系授权，可选服务、停留时长、行程类型及最多 2000 字符的需求描述；不要求姓名、身份证件或病历。
 - 首页提供通用咨询 CTA；线索标记为 `general-inquiry`，并与方案咨询及来源页面一起写入 D1。
-- 咨询邮箱、方案标识和来源页面写入 Cloudflare D1，供授权运营人员后续跟进。
+- 咨询邮箱、服务偏好、需求描述、联系授权时间、方案标识和来源页面写入 Cloudflare D1，供授权运营人员后续跟进。
 - 媒体文件存放于 Cloudflare R2。
 
 网站没有提供诊断或治疗意见。医院能力、医生信息、接诊资格、费用和医疗安排必须在发布前由运营方核实并注明来源。避免提交不必要的健康或身份信息。
@@ -82,7 +82,7 @@ npm.cmd run dev
    npx.cmd wrangler d1 migrations apply mingan-health --remote
    ```
 
-   该命令仅应用 `migrations/` 中尚未执行的迁移，包括咨询表及其来源页面 URL 字段，不会创建 EmDash 核心表。
+   该命令仅应用 `migrations/` 中尚未执行的迁移，包括咨询表、来源页面 URL，以及 `0003_consultation_preferences.sql` 中的服务偏好与授权时间字段，不会创建 EmDash 核心表。新版询盘表单上线前必须先应用这些迁移；旧记录的新增字段为空，授权时间为 NULL。
 
    使用上述脚本复用 OAuth 时，不会在当前终端设置额外的环境变量。如果自行设置了临时凭据，应在完成后用 `Remove-Item Env:CLOUDFLARE_API_TOKEN` 和 `Remove-Item Env:CLOUDFLARE_ACCOUNT_ID` 清除，再继续使用 cf 的 OAuth 登录部署。
 
@@ -115,13 +115,15 @@ Passkey 与注册时使用的 RP ID（通常为域名）绑定。换到无关的
 
 ## 咨询跟进
 
-表单提交后，记录存储在 D1 的 `consultations` 表中，状态初始为 `new`。授权管理员可访问 `/admin/consultations` 查看咨询列表，按状态筛选，并通过邮箱和来源页面快捷跟进；EmDash 登录会话会保护该页面。当前版本仍不发送自动邮件通知，状态更新需后续接入管理操作或通过 D1 工具处理。
+表单提交后，记录存储在 D1 的 `consultations` 表中，状态初始为 `new`。授权管理员可访问 `/admin/consultations` 查看咨询列表、服务偏好、需求描述和联系授权时间，按状态筛选，并通过邮箱和来源页面快捷跟进；EmDash 登录会话会保护该页面。接口校验选项、邮箱、需求长度和必选联系授权，拒绝无效提交。当前版本仍不发送自动邮件通知，状态更新需后续接入管理操作或通过 D1 工具处理。
 
 ## 主要目录
 
 - `src/pages/`：首页、方案详情、咨询接口及确认页
 - `src/pages/admin/consultations.astro`：受 EmDash 管理员会话保护的咨询列表
 - `src/layouts/`：全站布局和导航
+- `src/components/ConsultationForm.astro`：首页和方案详情共用的询盘表单
+- `src/lib/consultation.ts`：表单选项及提交校验
 - `public/styles/site.css`：站点样式
 - `seed/seed.json`：EmDash 内容类型与主导航
 - `migrations/`：D1 咨询数据表
@@ -132,6 +134,7 @@ Passkey 与注册时使用的 RP ID（通常为域名）绑定。换到无关的
 ## 验证
 
 ```sh
+npm.cmd run test:consultations
 npm.cmd run emdash:validate
 npm.cmd run build
 ```

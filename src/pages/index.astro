@@ -2,6 +2,7 @@
 import { getEmDashCollection } from "emdash";
 import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
+import ConsultationForm from "../components/ConsultationForm.astro";
 
 const { entries: plans = [] } = await getEmDashCollection("plans", {
   status: "published",
@@ -222,18 +223,9 @@ const samplePlans = [
   <dialog class="consultation-modal" data-consultation-modal aria-labelledby="consultation-title">
     <div class="modal-inner">
       <button class="modal-close" type="button" data-close-consultation aria-label="Close inquiry form">×</button>
-      <p class="eyebrow">General inquiry</p>
-      <h2 id="consultation-title">Tell us what you need.</h2>
-      <p class="modal-lead">Leave your email address and our team will contact you directly to follow up.</p>
-      <form action="/api/consultations" method="post">
-        <input type="hidden" name="plan" value="general-inquiry" />
-        <input type="hidden" name="source_url" value={`${Astro.url.origin}${Astro.url.pathname}`} />
-        <label for="home-email">Email address</label>
-        <input id="home-email" name="email" type="email" autocomplete="email" required maxlength="254" />
-        <div class="honey-field" aria-hidden="true"><label for="home-company">Company</label><input id="home-company" name="company" tabindex="-1" autocomplete="off" /></div>
-        <button class="button form-button" type="submit">Submit inquiry <span aria-hidden="true">↗</span></button>
-        <small>By submitting, you agree that we may use your email to respond. Do not include identity numbers or complete medical records.</small>
-      </form>
+      <p class="eyebrow">M*A Medical</p>
+      <h2 id="consultation-title">Free Initial Consultation</h2>
+      <ConsultationForm plan="general-inquiry" sourceUrl={`${Astro.url.origin}${Astro.url.pathname}`} idPrefix="home" />
     </div>
   </dialog>
 
@@ -244,7 +236,7 @@ const samplePlans = [
     openConsultationButtons.forEach((button) => {
       button.addEventListener("click", () => {
         consultationModal?.showModal();
-        consultationModal?.querySelector("input[type=email]")?.focus();
+        consultationModal?.querySelector("select")?.focus();
       });
     });
     closeConsultationButton?.addEventListener("click", () => consultationModal?.close());

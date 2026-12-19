@@ -2,6 +2,7 @@
 import { decodeSlug, getEmDashEntry } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import ConsultationForm from "../../components/ConsultationForm.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -24,16 +25,8 @@ if (!plan) return Astro.rewrite("/404");
         {plan.data.limitations && <section class="notice-section"><p class="eyebrow">Important information</p><h2>Details to verify</h2><p>{plan.data.limitations}</p></section>}
       </div>
       <aside class="inquiry-panel">
-        <p class="eyebrow">Care plan inquiry</p><h2>Contact our team</h2>
-        <p>{plan.data.inquiry_prompt || "Leave your email address and our team will follow up with you by email."}</p>
-        <form action="/api/consultations" method="post">
-          <input type="hidden" name="plan" value={plan.id} />
-          <input type="hidden" name="source_url" value={`${Astro.url.origin}${Astro.url.pathname}`} />
-          <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" />
-          <div class="honey-field" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off" /></div>
-          <button class="button form-button" type="submit">Submit inquiry <span aria-hidden="true">↗</span></button>
-          <small>By submitting, you agree that we may use your email to follow up on your inquiry.</small>
-        </form>
+        <p class="eyebrow">M*A Medical</p><h2>Free Initial Consultation</h2>
+        <ConsultationForm plan={plan.id} sourceUrl={`${Astro.url.origin}${Astro.url.pathname}`} idPrefix="plan" />
       </aside>
     </div>
     <p class="medical-disclaimer">This page describes services and is not medical advice, a diagnosis or a treatment plan. Hospital and service availability, eligibility and arrangements are subject to official verification and confirmation.</p>

@@ -33,6 +33,11 @@ interface Consultation {
   source_url: string;
   created_at: string;
   status: string;
+  service: string;
+  stay: string;
+  purpose: string;
+  message: string;
+  email_consent_at: string | null;
 }
 
 const requestedStatus = Astro.url.searchParams.get("status")?.trim() || "all";
@@ -43,14 +48,16 @@ const result =
   statusFilter === "all"
     ? await db
         .prepare(
-          `SELECT id, email, plan_slug, source_url, created_at, status
+          `SELECT id, email, plan_slug, source_url, created_at, status,
+                  service, stay, purpose, message, email_consent_at
            FROM consultations
            ORDER BY datetime(created_at) DESC, id DESC`,
         )
         .all<Consultation>()
     : await db
         .prepare(
-          `SELECT id, email, plan_slug, source_url, created_at, status
+          `SELECT id, email, plan_slug, source_url, created_at, status,
+                  service, stay, purpose, message, email_consent_at
            FROM consultations
            WHERE status = ?
            ORDER BY datetime(created_at) DESC, id DESC`,
@@ -112,6 +119,8 @@ function formatDate(value: string) {
       .email:hover, .source:hover { text-decoration: underline; }
       .source { color: #42656c; font-size: .88rem; text-decoration: none; overflow-wrap: anywhere; }
       .muted { color: #61767a; font-size: .9rem; }
+      .inquiry-details { min-width: 240px; max-width: 360px; font-size: .88rem; }
+      .inquiry-details p { margin: 0 0 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
       .status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: .88rem; }
       .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d59a43; }
       .status.contacted::before { background: #4f8b84; }
@@ -156,6 +165,7 @@ function formatDate(value: string) {
               <tr>
                 <th>客户邮箱</th>
                 <th>方案</th>
+                <th>咨询需求与授权</th>
                 <th>来源页面</th>
                 <th>提交时间</th>
                 <th>状态</th>
@@ -166,6 +176,13 @@ function formatDate(value: string) {
                 <tr>
                   <td><a class="email" href={`mailto:${consultation.email}`}>{consultation.email}</a></td>
                   <td><strong>{consultation.plan_slug}</strong><div class="muted">#{consultation.id}</div></td>
+                  <td class="inquiry-details">
+                    <p>服务：{consultation.service || "未填写"}</p>
+                    <p>停留时长：{consultation.stay || "未填写"}</p>
+                    <p>行程类型：{consultation.purpose || "未填写"}</p>
+                    <p>需求：{consultation.message || "未填写"}</p>
+                    <p class="muted">Email 联系授权：{consultation.email_consent_at ? consultation.email_consent_at : "旧记录未记录"}</p>
+                  </td>
                   <td><a class="source" href={consultation.source_url} target="_blank" rel="noreferrer">{consultation.source_url}</a></td>
                   <td class="muted">{formatDate(consultation.created_at)}</td>
                   <td><span class:list={["status", consultation.status]}>{statusLabels[consultation.status] || consultation.status}</span></td>

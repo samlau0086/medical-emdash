@@ -1,18 +1,19 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { validateInquiry } from "../../lib/consultation";
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   const form = await request.formData();
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
   const plan = String(form.get("plan") ?? "").trim().slice(0, 120);
   const sourceUrl = String(form.get("source_url") ?? "").trim().slice(0, 2048);
   const honey = String(form.get("company") ?? "").trim();
 
   if (honey) return new Response(null, { status: 303, headers: { Location: "/thanks" } });
-  if (!emailPattern.test(email) || !plan || !sourceUrl) {
-    return new Response("Enter a valid email address and select a care plan.", { status: 400 });
+  const result = validateInquiry(form);
+  if (result.error) return new Response(result.error, { status: 400 });
+  const { email, service, stay, purpose, message } = result.value!;
+  if (!plan || !sourceUrl) {
+    return new Response("A care plan or inquiry source is required.", { status: 400 });
   }
   let source: URL;
   try {
@@ -28,20 +29,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const db = env.DB;
   if (!db) return new Response("Inquiry service is temporarily unavailable. Please try again later.", { status: 503 });
 
-  await db.prepare(`
-    CREATE TABLE IF NOT EXISTS consultations (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      email TEXT NOT NULL,
-      plan_slug TEXT NOT NULL,
-      message TEXT NOT NULL DEFAULT '',
-      source_url TEXT NOT NULL DEFAULT '',
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      status TEXT NOT NULL DEFAULT 'new'
-    )
-  `).run();
   await db.prepare(
-    "INSERT INTO consultations (email, plan_slug, source_url) VALUES (?, ?, ?)"
-  ).bind(email, plan, sourcePage).run();
+    `INSERT INTO consultations
+     (email, plan_slug, source_url, service, stay, purpose, message, email_consent_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(email, plan, sourcePage, service, stay, purpose, message, new Date().toISOString()).run();
 
   return new Response(null, { status: 303, headers: { Location: "/thanks" } });
 };
