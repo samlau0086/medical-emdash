@@ -9,11 +9,18 @@ const { entries: plans = [] } = await getEmDashCollection("plans", {
   orderBy: { published_at: "desc" }
 });
 const questions = [
-  ["What can your team help with?", "We can discuss relevant specialties, hospital information and care coordination options based on your inquiry. Specific services are subject to verification and follow-up."],
-  ["What happens after I submit an inquiry?", "Our team will contact you at the email address you provide to understand your needs and discuss possible next steps. An inquiry does not confirm an appointment, diagnosis or treatment."],
-  ["How can I verify hospital and doctor information?", "Hospital credentials, department capabilities, physician licensing and appointment availability should be confirmed through official hospital channels. We will explain the information sources and any details that remain unverified."],
-  ["Do I need to submit medical records?", "No. An initial inquiry only requires your email address. Do not submit identity numbers, complete medical records or other sensitive personal information."],
-  ["Do the plans include diagnosis or treatment advice?", "No. This website introduces services and supports communication; it does not replace an in-person assessment, diagnosis or individualized advice from a qualified clinician."]
+  ["01. What services does M*A Medical provide?", "M*A Medical helps international clients connect with medical and wellness resources in China. Our service areas include dental care, health checkups, Traditional Chinese Medicine, ophthalmology, reproductive medicine, innovative medicine, and wellness & leisure."],
+  ["02. Is the initial consultation free?", "Yes. We provide a free initial consultation to understand your needs and explore suitable service options. No initial consultation fee is charged."],
+  ["03. Do I need to provide medical records or personal documents at the beginning?", "No. You do not need to submit medical records, passport details or sensitive personal information during the initial inquiry. If additional information is needed later, we will explain why it is required and request it through an appropriate process with your authorization."],
+  ["04. How are medical fees paid?", "Medical fees and any separate coordination or service fees, if applicable, will be explained and confirmed in advance."],
+  ["05. Can I choose my hospital and doctor?", "Yes. We can help you explore suitable medical institutions and available specialists based on your needs and preferences. The final choice, appointment availability and treatment decisions are subject to the healthcare institution."],
+  ["06. Does M*A Medical provide medical treatment?", "No. M*A Medical provides medical resource coordination and related support services. Medical examinations, diagnoses, prescriptions and treatments are performed by qualified healthcare professionals at the selected medical institutions."],
+  ["07. Can you help arrange my trip to China?", "We can help coordinate medical appointments and discuss relevant travel arrangements, accommodation and local support according to your needs and the agreed service scope."],
+  ["08. Do you provide language assistance?", "We can help coordinate language support for communication with medical institutions, subject to availability and prior arrangement."],
+  ["09. Do you provide one-on-one service?", "Yes. We aim to provide personalized one-on-one coordination, helping you understand the process, communicate your needs and manage relevant arrangements throughout your service journey."],
+  ["10. Do you provide follow-up support?", "We can help coordinate follow-up communication and related arrangements with the healthcare institution, according to your service agreement and the institution's policies."],
+  ["11. Can I come to China just for wellness and leisure?", "Absolutely. You do not need to be receiving medical treatment to explore our wellness and leisure services. We can help coordinate relaxing retreats, hot spring experiences, traditional Chinese wellness activities, tea culture, healthy cuisine and senior-friendly leisure arrangements."],
+  ["12. Can you guarantee medical results?", "No. Medical outcomes vary from person to person and depend on individual health conditions and professional medical assessment. All treatment decisions and expected outcomes should be discussed with the treating healthcare professionals."]
 ];
 const samplePlans = [
   {
@@ -42,10 +49,10 @@ const samplePlans = [
 <Base title="Medical Care Plans in China" pageType="website">
   <section class="hero wrap" data-enter>
     <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span> Medical care in China</p>
-      <h1>Care plans<br /><em>for China</em></h1>
+      <p class="eyebrow"><span class="status-dot"></span> Your Trusted Medical Partner in China</p>
+      <h1>Connecting You to Trusted Medical Resources in China</h1>
       <p class="hero-lead">Explore medical specialties, hospital capabilities and care coordination options in China. Tell us what you are looking for, and our team will follow up by email.</p>
-      <div class="hero-actions"><a class="button" href="#plans">Explore care plans <span aria-hidden="true">↗</span></a><button class="button button-outline" type="button" data-open-consultation>Talk to our team <span aria-hidden="true">↗</span></button></div>
+      <div class="hero-actions"><a class="button" href="#plans">Explore care plans <span aria-hidden="true">↗</span></a><button class="button button-outline" type="button" data-open-consultation>Free Initial Consultation <span aria-hidden="true">↗</span></button></div>
       <p class="hero-note">An inquiry does not confirm an appointment, diagnosis or treatment.</p>
     </div>
     <div class="hero-visual" aria-label="Healthcare professional">
@@ -56,8 +63,75 @@ const samplePlans = [
 
   <section class="section wrap" id="plans">
     <div class="section-heading">
-      <div><p class="eyebrow">Care plans / 01</p><h2>Explore care plans</h2></div>
+      <div><p class="eyebrow">Our Medical Services</p><h2 class="section-title-long">We connect international patients with medical resources and healthcare services in China.</h2></div>
       <p>Browse support options by specialty, with hospital information and details that may require confirmation.</p>
+    </div>
+    <div class="medical-service-grid">
+      <article class="medical-service-card">
+        <p class="eyebrow">Dental &amp; Oral Care</p>
+        <p>Professional dental care and oral health services.</p>
+        <ul>
+          <li>Dental Implants</li>
+          <li>Orthodontics</li>
+          <li>Restorative Dentistry</li>
+          <li>Comprehensive Oral Care</li>
+        </ul>
+      </article>
+      <article class="medical-service-card">
+        <p class="eyebrow">Health Checkup</p>
+        <p>Comprehensive health screening and personalized health assessment.</p>
+        <ul>
+          <li>Comprehensive Health Screening</li>
+          <li>Cancer Screening</li>
+          <li>Cardiovascular Screening</li>
+          <li>Personalized Health Assessment</li>
+        </ul>
+      </article>
+      <article class="medical-service-card">
+        <p class="eyebrow">Traditional Chinese Medicine</p>
+        <p>Discover traditional Chinese medicine and integrative wellness services.</p>
+        <ul>
+          <li>Acupuncture</li>
+          <li>Tuina Therapy</li>
+          <li>Traditional Chinese Medicine Consultation</li>
+          <li>Rehabilitation &amp; Pain Management</li>
+        </ul>
+        <button class="text-link" type="button" data-open-consultation>Explore Traditional Chinese Medicine <span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="medical-service-card">
+        <p class="eyebrow">Ophthalmology</p>
+        <p>Access ophthalmology consultations, examinations and treatment coordination.</p>
+        <ul>
+          <li>Cataract Care</li>
+          <li>Vision Correction</li>
+          <li>Retinal Care</li>
+          <li>Comprehensive Eye Examination</li>
+        </ul>
+        <button class="text-link" type="button" data-open-consultation>Explore Eye Care <span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="medical-service-card">
+        <p class="eyebrow">Innovative Medicine</p>
+        <p>Explore appropriate innovative medical technologies and specialized treatment resources.</p>
+        <ul>
+          <li>Precision Medicine</li>
+          <li>Advanced Diagnostics</li>
+          <li>Specialized Treatment Consultation</li>
+          <li>Innovative Therapy Information</li>
+        </ul>
+        <p class="service-caution">Treatments are subject to clinical evidence, regulatory approval and medical assessment.</p>
+        <button class="text-link" type="button" data-open-consultation>Explore Innovative Medicine <span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="medical-service-card">
+        <p class="eyebrow">Wellness, Culture &amp; Spiritual Retreats</p>
+        <p>Personalized wellness, rehabilitation and long-term care coordination.</p>
+        <ul>
+          <li>Rehabilitation</li>
+          <li>Elder Care Coordination</li>
+          <li>Wellness Programs</li>
+          <li>Post-Treatment Recovery</li>
+        </ul>
+        <button class="text-link" type="button" data-open-consultation>Explore Wellness Services <span aria-hidden="true">↗</span></button>
+      </article>
     </div>
     {plans.length ? (
       <div class="plan-grid">
@@ -95,28 +169,15 @@ const samplePlans = [
     )}
   </section>
 
-  <section class="benefits-section">
-    <div class="wrap benefits-layout">
-      <div>
-        <p class="eyebrow">Care in China</p>
-        <h2>One plan for the<br /><em>whole journey</em></h2>
-        <p>Explore specialist care, diagnostics and recovery options alongside practical coordination, with each service scope clarified before you decide.</p>
-      </div>
-      <div class="benefit-list">
-        <article><span>01</span><div><h3>Specialist access</h3><p>Understand the relevant department, consultation route and information needed for an initial review.</p></div></article>
-        <article><span>02</span><div><h3>Connected services</h3><p>Coordinate consultations, diagnostics, interpretation and scheduling around your individual needs.</p></div></article>
-        <article><span>03</span><div><h3>Clear next steps</h3><p>Review eligibility, expected arrangements and open questions before confirming any service.</p></div></article>
-      </div>
-    </div>
-  </section>
-
   <section class="process-section" id="process">
     <div class="wrap process-layout">
       <div class="process-intro"><p class="eyebrow">Our process / 02</p><h2>From inquiry to<br /><em>next steps</em></h2><p>We discuss your goals, verify relevant information and clarify the scope before deciding whether to proceed.</p></div>
       <ol class="process-list">
-        <li><span>01</span><div><h3>Share your inquiry</h3><p>Choose a plan and provide your email address. Our team will contact you to learn more. Do not submit identity numbers or medical records.</p></div></li>
-        <li><span>02</span><div><h3>Discuss and verify</h3><p>Our team will contact you to understand your needs and explain hospital information, sources and items still to be confirmed.</p></div></li>
-        <li><span>03</span><div><h3>Confirm possible support</h3><p>If you decide to proceed, we can discuss the service scope, arrangements, eligibility and costs.</p></div></li>
+        <li><span>01</span><div><h3>Free Initial Consultation</h3><p>Tell us your general medical needs and expectations.</p></div></li>
+        <li><span>02</span><div><h3>Personalized Medical Plan</h3><p>We help identify suitable medical resources and provide an initial service plan.</p></div></li>
+        <li><span>03</span><div><h3>Hospital Arrangement</h3><p>We coordinate appointments and communication with the selected medical institution.</p></div></li>
+        <li><span>04</span><div><h3>Medical Care in China</h3><p>Receive coordinated support throughout your medical visit in China.</p></div></li>
+        <li><span>05</span><div><h3>Follow-up Support</h3><p>We help coordinate follow-up arrangements after your visit.</p></div></li>
       </ol>
     </div>
   </section>
@@ -124,7 +185,7 @@ const samplePlans = [
   <section class="section wrap faq-section" id="questions">
       <div class="section-heading">
       <div><p class="eyebrow">Frequently asked questions / 03</p><h2>Before you inquire</h2></div>
-      <p>For medical decisions, rely on qualified healthcare professionals and official hospital information.</p>
+      <p>Find answers to common questions about M*A Medical and our international healthcare services in China.</p>
     </div>
     <div class="faq-layout">
       <div class="faq-list">
@@ -135,7 +196,27 @@ const samplePlans = [
   </section>
 
   <section class="closing-band">
-    <div class="wrap closing-inner"><div><p class="eyebrow">Start a conversation</p><h2>Tell us what<br />you are looking for.</h2><p>Choose a plan or contact us directly. Our team will follow up with you by email.</p><div class="closing-actions"><a class="button button-light" href="#plans">Choose a care plan <span aria-hidden="true">↗</span></a><button class="button button-outline-light" type="button" data-open-consultation>Talk to our team <span aria-hidden="true">↗</span></button></div></div><img data-source="unsplash" data-subject="medical facility" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=82" alt="Interior of a modern healthcare facility" loading="lazy" /></div>
+    <div class="wrap closing-inner">
+      <div class="closing-primary">
+        <p class="eyebrow">M*A Medical</p>
+        <h2>Still Have Questions?</h2>
+        <p>Every journey begins with a conversation.</p>
+        <p>Contact M*A Medical for a free initial consultation.</p>
+        <button class="button button-light" type="button" data-open-consultation>Get a Free Consultation <span aria-hidden="true">↗</span></button>
+        <p class="closing-tagline">M*A Medical — Your Trusted Medical Partner in China.</p>
+      </div>
+      <img data-source="unsplash" data-subject="medical facility" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=82" alt="Interior of a modern healthcare facility" loading="lazy" />
+      <div class="closing-promo">
+        <div>
+          <h3>Start with a Free Consultation</h3>
+          <p>Simply tell us what kind of medical or wellness experience you are interested in. Our team will help you explore suitable options in China.</p>
+        </div>
+        <div class="closing-assurance">
+          <p>No Identity Documents. No Initial Consultation Fees. No Pressure.</p>
+          <p>Your Privacy Comes First.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <dialog class="consultation-modal" data-consultation-modal aria-labelledby="consultation-title">

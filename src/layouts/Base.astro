@@ -57,7 +57,7 @@ const page = createPublicPageContext({
     <a class="skip-link" href="#main">Skip to main content</a>
     <EmDashBodyStart page={page} />
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Mingan Medical Services home"><span class="brand-mark">M</span><span>Mingan Medical Services</span></a>
+      <a class="brand" href="/" aria-label="M*A Medical Global Medical Patient Acquisition home"><span class="brand-mark">M</span><span class="brand-name"><span class="brand-name-primary">M*A Medical</span><span class="brand-name-secondary">Global Medical Patient Acquisition</span></span></a>
       <nav aria-label="Main navigation">
         {menu?.items.map((item) => <a href={item.url}>{labelsByUrl[item.url] || item.label}</a>)}
       </nav>
@@ -65,7 +65,7 @@ const page = createPublicPageContext({
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer wrap">
-      <a class="brand" href="/"><span class="brand-mark">M</span><span>Mingan Medical Services</span></a>
+      <a class="brand" href="/"><span class="brand-mark">M</span><span class="brand-name"><span class="brand-name-primary">M*A Medical</span><span class="brand-name-secondary">Global Medical Patient Acquisition</span></span></a>
       <p>Information on this website is for service inquiries only. It is not medical advice or a diagnosis.</p>
       <div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><span>© {new Date().getFullYear()} Mingan Medical Services</span></div>
     </footer>
