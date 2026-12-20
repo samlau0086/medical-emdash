@@ -34,6 +34,8 @@ npm.cmd run dev
 
 首次打开 `/_emdash/admin` 完成 EmDash 初始化及管理员设置。种子文件定义后台结构；不包含未经核实的医院或医疗方案内容。可从管理后台新建并发布方案。
 
+本地调试询盘提交及查看前，执行 `npx.cmd wrangler d1 migrations apply DB --local --persist-to .cloudflare/state` 创建本地询盘表。当前适配器的开发数据保存在 `.cloudflare/state`，需显式指定该目录；此命令不会应用到线上数据库。
+
 ## Cloudflare 配置与部署
 
 项目是 Astro SSR + Cloudflare Workers，不是静态 Cloudflare Pages。当前 Astro 适配器生成 `.cloudflare/output`，必须使用 Cloudflare CLI（`cf`）部署。旧版说明中的 `wrangler deploy` 不适用于当前构建产物。
@@ -117,12 +119,15 @@ Passkey 与注册时使用的 RP ID（通常为域名）绑定。换到无关的
 
 ## 咨询跟进
 
+登录 EmDash 后台后，点击侧栏中的“询盘管理”，可在保留后台导航的页面内查看询盘。入口为 `/_emdash/admin/plugins/medical-inquiries/inquiries`。本站通过本地原生插件注册导航和 React 页面，复用下述服务端列表，不修改 EmDash 核心文件，也不新增依赖。列表仅允许角色等级至少为 50 的管理员访问，并设置 `private, no-store` 禁止缓存，页面文字最小为 16px。
+
 表单提交后，记录存储在 D1 的 `consultations` 表中，状态初始为 `new`。授权管理员可访问 `/admin/consultations` 查看咨询列表、服务偏好、需求描述和联系授权时间，按状态筛选，并通过邮箱和来源页面快捷跟进；EmDash 登录会话会保护该页面。接口校验选项、邮箱、需求长度和必选联系授权，拒绝无效提交。当前版本仍不发送自动邮件通知，状态更新需后续接入管理操作或通过 D1 工具处理。
 
 ## 主要目录
 
 - `src/pages/`：首页、方案详情、咨询接口及确认页
 - `src/pages/admin/consultations.astro`：受 EmDash 管理员会话保护的咨询列表
+- `src/plugins/inquiries/`：询盘后台导航注册和嵌入式查看页面
 - `src/layouts/`：全站布局和导航
 - `src/components/ConsultationForm.astro`：首页和方案详情共用的询盘表单
 - `src/lib/consultation.ts`：表单选项及提交校验
