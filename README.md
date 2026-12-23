@@ -132,6 +132,7 @@ Passkey 与注册时使用的 RP ID（通常为域名）绑定。换到无关的
 - `src/components/ConsultationForm.astro`：首页和方案详情共用的询盘表单
 - `src/lib/consultation.ts`：表单选项及提交校验
 - `public/styles/site.css`：站点样式
+- `public/images/`：站点使用的公共图片
 - `seed/seed.json`：EmDash 内容类型与主导航
 - `migrations/`：D1 咨询数据表
 - `scripts/cms-migrations.mjs`：复用 Cloudflare 登录执行 CMS 核心迁移和状态检查
